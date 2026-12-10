@@ -45,8 +45,12 @@ DEFAULT_ZOOM = 0.65   # initial (and Reset) zoom of the 3D view; user can zoom i
 
 
 def resource_path(name):
+    """Resolve a bundled resource, checking the assets/ folder too."""
     base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-    return os.path.join(base, name)
+    direct = os.path.join(base, name)
+    if os.path.exists(direct):
+        return direct
+    return os.path.join(base, "assets", name)
 
 
 # =====================================================================

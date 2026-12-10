@@ -5,7 +5,7 @@ a = Analysis(
     ['qubit_lab.py'],
     pathex=[],
     binaries=[],
-    datas=[('qubitlab.ico', '.')],
+    datas=[('assets/qubitlab.ico', 'assets')],
     hiddenimports=['multipartite', 'verifier', 'verify_results'],
     hookspath=[],
     hooksconfig={},
@@ -35,5 +35,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['qubitlab.ico'],
+    icon=['assets/qubitlab.ico'],
 )

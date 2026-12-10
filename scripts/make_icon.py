@@ -1,4 +1,6 @@
 """Generates qubitlab.ico: a Bloch sphere with a sharp state-vector arrow."""
+
+from pathlib import Path
 import math
 from PIL import Image, ImageDraw
 
@@ -49,8 +51,10 @@ def make():
 
 
 if __name__ == "__main__":
+    out_dir = Path(__file__).resolve().parents[1] / "assets"
+    out_dir.mkdir(parents=True, exist_ok=True)
     big = make()
     sizes = [(256, 256), (128, 128), (64, 64), (48, 48), (32, 32), (24, 24), (16, 16)]
-    big.resize((256, 256), Image.LANCZOS).save("qubitlab.ico", format="ICO", sizes=sizes)
-    big.resize((512, 512), Image.LANCZOS).save("qubitlab_preview.png")
-    print("Wrote qubitlab.ico")
+    big.resize((256, 256), Image.LANCZOS).save(out_dir / "qubitlab.ico", format="ICO", sizes=sizes)
+    big.resize((512, 512), Image.LANCZOS).save(out_dir / "qubitlab_preview.png")
+    print(f"Wrote {out_dir / 'qubitlab.ico'}")

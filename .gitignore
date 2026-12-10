@@ -13,11 +13,23 @@ env/
 .mypy_cache/
 .ruff_cache/
 
-# Build outputs
+# Build / packaging outputs
 /build/
 /dist/
+*.spec.bak
+
+# PyInstaller
+*.manifest
 
 # Logs and local OS files
 *.log
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Local exports
+*.csv

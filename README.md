@@ -1,10 +1,29 @@
-# QubitLab - final application
+# QubitLab
+
+A desktop simulator for 1–6 qubits (Bloch-sphere dynamics, two-qubit entanglement, and multipartite states) with an exact-solution verifier.
+
+## Project structure
+
+```
+.
+├── qubit_lab.py            # Main app (Tkinter GUI + single/pair simulation)
+├── multipartite.py         # Multipartite entanglement engine (3-6 qubits)
+├── verifier.py             # Independent exact-solution verifier
+├── verify_results.py       # Standalone verification runner / window
+├── selftest_multipartite.py# Command-line multipartite self-test
+├── requirements.txt        # Python runtime dependencies
+├── QubitLab.spec           # PyInstaller spec
+├── assets/                 # App icon and preview image
+└── scripts/                # Helper scripts (install/run, build, icon generation)
+```
+
+Generated folders like `build/`, `dist/`, and `__pycache__/` are local artifacts and are ignored by git.
 
 ## Install and run (Windows)
-1. Install Python 3.9+ from https://www.python.org/downloads/ - tick **Add python.exe to PATH** (keep "tcl/tk" ticked, it is by default).
-2. Unzip this folder and double-click **install_and_run.bat** (it installs numpy and matplotlib, then starts the app; pillow is only needed if you re-run `make_icon.py`).
-   Manual way: `python -m pip install -r requirements.txt` (add `pillow` only for make_icon.py) then `python qubit_lab.py`.
-3. Optional .exe: double-click **build_exe.bat** -> `dist\QubitLab.exe` (single file), or **build_exe_folder.bat** ->
+1. Install Python 3.9+ from https://www.python.org/downloads/ and tick **Add python.exe to PATH** (keep "tcl/tk" ticked).
+2. Unzip/open this folder and double-click `scripts\install_and_run.bat` (installs numpy and matplotlib, then starts the app).
+   Manual way: `python -m pip install -r requirements.txt` then `python qubit_lab.py`.
+3. Optional .exe: run `scripts\build_exe.bat` -> `dist\QubitLab.exe` (single file), or `scripts\build_exe_folder.bat` ->
    `dist\QubitLab\QubitLab.exe` (a folder; starts faster and is flagged by antivirus less often).
 
 Linux/macOS: `pip install -r requirements.txt` (Linux may also need `sudo apt install python3-tk`), then `python3 qubit_lab.py`.
